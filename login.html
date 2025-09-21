@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d6dbe6;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .error {
+      color: #b82c2c;
+      font-size: 13px;
+      margin-top: 5px;
+      display: none;
+    }
+    .error.visible {
+      display: block;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm" novalidate>
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input id="username" type="text" name="username" placeholder="Enter username">
+        <div id="usernameError" class="error">Username is required</div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" placeholder="you@example.com">
+        <div id="emailError" class="error">Enter a valid email address</div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" type="password" name="password" placeholder="Minimum 8 characters">
+        <div id="passwordError" class="error">Password must be at least 8 characters</div>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop actual form submission
+
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const usernameError = document.getElementById("usernameError");
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+
+      let valid = true;
+
+      [usernameError, emailError, passwordError].forEach(el => el.classList.remove("visible"));
+
+      if (username === "") {
+        usernameError.classList.add("visible");
+        valid = false;
+      }
+
+      if (email === "" || !document.getElementById("email").checkValidity()) {
+        emailError.classList.add("visible");
+        valid = false;
+      }
+
+      if (password.length < 8) {
+        passwordError.classList.add("visible");
+        valid = false;
+      }
+
+      if (valid) {
+        // Redirect to success page
+        window.location.href = "success.html";
+      }
+    });
+  </script>
+</body>
+</html>
